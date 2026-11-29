@@ -10,7 +10,6 @@ We model ATP singles results from 2016–2025 as a directed network. Each node i
 | [Tasks 3 and 4 notebook](ATP_Tennis_Tasks_3_and_4.ipynb) | Runs power iteration from Djokovic and Bopanna, plots both runs, verifies the stationary distribution with an eigenvector, and works out two stationary equations by hand. |
 | [Tasks 5 and 6 notebook](ATP_Tennis_Tasks_5_and_6.ipynb) | Compares the original walk, the lazy walk, and uniform PageRank. Includes the worked lazy row, matrix and stationarity checks, rankings, and Matplotlib figures. |
 | [Task 7 notebook](ATP_Tennis_Task_7.ipynb) | Tests how changing PageRank’s α affects convergence, scores, and player rankings across four values. |
-| [Tasks 3 and 4 report section](report_tasks_3_4.tex) | LaTeX source for the methods, figures, worked equations, and interpretation. |
 
 The notebooks contain saved outputs for review on GitHub. We used small cells so imports, calculations, checks, and plots can be run separately. Assertion failures identify the check that failed.
 
