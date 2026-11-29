@@ -9,6 +9,7 @@ We model ATP singles results from 2016–2025 as a directed network. Each node i
 | [Tasks 1 and 2 notebook](ATP_Tennis_Tasks_1_and_2.ipynb) | Builds the adjacency and transition matrices from the CSVs, shows labelled extracts and a worked row, and explains the graph structure, ranking prediction, and choice of starting players. |
 | [Tasks 3 and 4 notebook](ATP_Tennis_Tasks_3_and_4.ipynb) | Runs power iteration from Djokovic and Bopanna, plots both runs, verifies the stationary distribution with an eigenvector, and works out two stationary equations by hand. |
 | [Tasks 5 and 6 notebook](ATP_Tennis_Tasks_5_and_6.ipynb) | Compares the original walk, the lazy walk, and uniform PageRank. Includes the worked lazy row, matrix and stationarity checks, rankings, and Matplotlib figures. |
+| [Task 7 notebook](ATP_Tennis_Task_7.ipynb) | Tests how changing PageRank’s α affects convergence, scores, and player rankings across four values. |
 | [Tasks 3 and 4 report section](report_tasks_3_4.tex) | LaTeX source for the methods, figures, worked equations, and interpretation. |
 
 The notebooks contain saved outputs for review on GitHub. We used small cells so imports, calculations, checks, and plots can be run separately. Assertion failures identify the check that failed.
@@ -28,6 +29,7 @@ On Windows, create the environment with `py -3.13 -m venv .venv` and use `.venv\
 2. Run the cells from the top with **Shift+Enter**, or use **Run All**. The notebook reads the course CSVs, rebuilds both matrices, and checks them against the saved archive.
 3. Open the Tasks 3 and 4 notebook, select the same kernel, and run it from the top. It uses the checked-in matrix archive and imports the walk, plotting, and stationary-distribution functions from the Python scripts.
 4. Open the Tasks 5 and 6 notebook and select the same `.venv` kernel. Use **Run All** from a fresh kernel, or run the cells in order with **Shift+Enter**. The notebook reads the checked-in `data/matrices.npz` and imports functions from the scripts in `src/`. You can also open the notebook on GitHub to review the saved outputs.
+5. Open the Task 7 notebook, select the same `.venv` kernel, and run all cells from the repository root. It reuses the completed transition matrix, the Task 3 iteration function, and the Task 6 PageRank matrix builder. It tests α = 0.50, 0.85, 0.95, and 0.99 with uniform teleportation.
 
 ### Tasks 5 and 6 outputs
 
@@ -40,6 +42,18 @@ Running the notebook writes these files locally.
 | `figures/task6_rankings.png` | Stationary probabilities for the PageRank top ten across all three models. |
 | `figures/task6_convergence.png` | Convergence histories for the original walk, lazy walk, and PageRank. |
 | `data/task6_pagerank_scores.csv` | Probabilities and ranks for all 1,191 players across the three models. |
+
+### Task 7 outputs
+
+Running the notebook writes these files locally in `figures/`.
+
+| Output | What it shows |
+| --- | --- |
+| `figures/task7_alpha_comparison.png` | Scores across the four α values for the top ten players at α = 0.85. |
+| `figures/task7_iterations.csv` | Iteration counts for Djokovic and Bopanna at each α. |
+| `figures/task7_scores.csv` | PageRank probabilities for all 1,191 players at each α. |
+| `figures/task7_ranks.csv` | Ranking positions for all players at each α. |
+| `figures/task7_sensitivity.csv` | Each player’s score range across the four values, in percentage points. |
 
 ## What the Python files do
 
